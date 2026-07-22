@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>$DEG — Don't Be A Pussy</title>
+<meta name="description" content="$DEG on Solana. Degen or nothing. Not financial advice. DYOR.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0a08;
+    --bg-deep:#070504;
+    --gold:#d9a530;
+    --gold-bright:#f4c94a;
+    --red:#e0222b;
+    --red-glow: rgba(224,34,43,0.5);
+    --ink:#f5efe4;
+    --ink-dim:#a89c88;
+    --line: rgba(245,239,228,0.14);
+    --panel: rgba(245,239,228,0.05);
+    --radius:14px;
+    --display:'Archivo Black', sans-serif;
+    --body:'Inter', sans-serif;
+    --mono:'JetBrains Mono', monospace;
+  }
+  *{margin:0; padding:0; box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{ background:var(--bg); color:var(--ink); font-family:var(--body); overflow-x:hidden; }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+  a{ color:inherit; }
+  img{ max-width:100%; display:block; }
+  ::selection{ background:var(--red); color:#fff; }
+
+  /* ---------- hazard stripe accents ---------- */
+  .hazard{
+    height:10px; width:100%;
+    background:repeating-linear-gradient(-45deg, var(--gold), var(--gold) 16px, #0d0a08 16px, #0d0a08 32px);
+  }
+
+  /* ---------- nav ---------- */
+  header.site-nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:15px 24px;
+    background:linear-gradient(to bottom, rgba(7,5,4,0.94), rgba(7,5,4,0));
+    backdrop-filter:blur(6px);
+  }
+  .brand{ display:flex; align-items:center; gap:10px; font-family:var(--display); font-size:17px; text-transform:uppercase; letter-spacing:0.5px; }
+  .brand img{ width:34px; height:34px; border-radius:9px; object-fit:cover; border:2px solid var(--red); box-shadow:0 0 16px var(--red-glow); }
+  .brand .tick{ font-family:var(--mono); color:var(--gold-bright); font-size:11px; text-transform:none; letter-spacing:0; margin-left:2px; font-weight:600; }
+  nav.links{ display:flex; gap:24px; font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:0.3px; }
+  nav.links a{ text-decoration:none; opacity:0.85; transition:opacity .2s, color .2s; }
+  nav.links a:hover{ opacity:1; color:var(--red); }
+  .nav-cta{
+    font-family:var(--mono); font-size:12px; font-weight:800; text-transform:uppercase;
+    background:var(--red); color:#fff; padding:11px 20px; border-radius:6px; text-decoration:none;
+    box-shadow:0 0 20px var(--red-glow); transition:transform .15s ease;
+  }
+  .nav-cta:hover{ transform:translateY(-2px) rotate(-1deg); }
+  @media (max-width:860px){ nav.links{ display:none; } }
+
+  /* ---------- hero ---------- */
+  .hero{ position:relative; min-height:100svh; display:flex; align-items:flex-end; overflow:hidden; z-index:1; }
+  .hero-bg{
+    position:absolute; inset:0; background-image:url('cover.jpg'); background-size:cover; background-position:center 35%;
+    filter:contrast(1.1) saturate(1.05) brightness(0.6);
+    transform:scale(1.05);
+    animation:bg-drift 20s ease-in-out infinite alternate;
+  }
+  @keyframes bg-drift{ from{ transform:scale(1.05) translateY(0);} to{ transform:scale(1.11) translateY(-1.5%);} }
+  .hero::before{
+    content:''; position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg, rgba(7,5,4,0.2) 0%, rgba(7,5,4,0.5) 45%, rgba(7,5,4,0.98) 100%);
+  }
+  .hero-inner{ position:relative; z-index:2; max-width:1180px; margin:0 auto; width:100%; padding:0 24px 70px; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11.5px; font-weight:700;
+    color:var(--red); background:rgba(224,34,43,0.1); border:1px solid rgba(224,34,43,0.4);
+    padding:6px 12px; border-radius:5px; margin-bottom:22px; letter-spacing:0.6px; text-transform:uppercase;
+  }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--red); box-shadow:0 0 8px var(--red); animation:pulse 1.2s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+  h1.hero-title{
+    font-family:var(--display); text-transform:uppercase;
+    font-size:clamp(2.6rem,8.5vw,6.4rem); line-height:0.9; letter-spacing:-1px;
+  }
+  h1.hero-title .hi{ color:var(--red); text-shadow:0 0 30px var(--red-glow); }
+  .hero-tagline{
+    margin-top:22px; font-family:var(--display); text-transform:uppercase;
+    font-size:clamp(1.1rem,2.6vw,1.6rem); color:var(--gold-bright); letter-spacing:0.5px;
+    transform:rotate(-1deg); display:inline-block;
+  }
+  .hero-sub{ max-width:560px; margin-top:16px; font-size:1.02rem; color:var(--ink-dim); }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:14px; margin-top:30px; }
+  .btn-primary, .btn-ghost{
+    font-family:var(--mono); font-weight:800; font-size:14px; text-transform:uppercase; padding:16px 28px; border-radius:8px;
+    text-decoration:none; display:inline-flex; align-items:center; gap:10px; letter-spacing:0.3px;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-primary{ background:var(--red); color:#fff; box-shadow:0 10px 30px -8px var(--red-glow); }
+  .btn-primary:hover{ transform:translateY(-3px) rotate(-1deg); }
+  .btn-ghost{ border:2px solid var(--gold); color:var(--gold-bright); background:rgba(217,165,48,0.06); }
+  .btn-ghost:hover{ background:var(--gold); color:#0d0a08; transform:translateY(-3px); }
+  .ca-row{
+    margin-top:26px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:11.5px; color:var(--ink-dim);
+    background:rgba(245,239,228,0.05); border:1px solid var(--line); border-radius:8px; padding:10px 14px;
+  }
+  .ca-row .ca-val{ color:var(--gold-bright); overflow-wrap:anywhere; }
+  .copy-btn{
+    font-family:var(--mono); font-size:11px; font-weight:700; cursor:pointer; text-transform:uppercase;
+    background:transparent; border:1px solid var(--red); color:var(--red);
+    padding:6px 10px; border-radius:5px; white-space:nowrap; transition:background .15s, color .15s;
+  }
+  .copy-btn:hover{ background:var(--red); color:#fff; }
+
+  /* ---------- marquee ---------- */
+  .marquee{ border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--bg-deep); overflow:hidden; white-space:nowrap; position:relative; z-index:2; }
+  .marquee-track{ display:inline-flex; gap:60px; padding:13px 0; animation:scroll-left 20s linear infinite; }
+  .marquee-track span{ font-family:var(--mono); font-size:12px; font-weight:700; color:var(--gold-bright); letter-spacing:0.4px; text-transform:uppercase; }
+  .marquee-track span em{ color:var(--red); font-style:normal; margin-left:12px; }
+  @keyframes scroll-left{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ---------- sections general ---------- */
+  section{ position:relative; z-index:2; padding:100px 24px; max-width:1180px; margin:0 auto; }
+  .section-tag{ font-family:var(--mono); font-size:11.5px; font-weight:700; color:var(--red); display:flex; align-items:center; gap:10px; margin-bottom:16px; text-transform:uppercase; letter-spacing:0.5px; }
+  .section-tag::before{ content:''; width:26px; height:2px; background:var(--red); }
+  h2.section-title{ font-family:var(--display); text-transform:uppercase; font-size:clamp(1.8rem,4.4vw,3rem); max-width:780px; letter-spacing:-0.5px; }
+  .section-desc{ max-width:620px; margin-top:16px; color:var(--ink-dim); }
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- about ---------- */
+  .about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:52px; align-items:center; }
+  @media (max-width:860px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-media{ position:relative; border-radius:var(--radius); overflow:hidden; border:2px solid var(--gold); box-shadow:0 30px 70px -30px rgba(0,0,0,0.8); }
+  .about-copy p + p{ margin-top:16px; color:var(--ink-dim); }
+  .about-copy strong{ color:var(--ink); }
+  .stat-row{ display:flex; gap:28px; margin-top:30px; flex-wrap:wrap; }
+  .stat .num{ font-family:var(--mono); font-size:1.8rem; color:var(--red); font-weight:800; }
+  .stat .lab{ font-family:var(--mono); font-size:10.5px; color:var(--ink-dim); text-transform:uppercase; letter-spacing:0.5px; }
+
+  /* ---------- degen meter (interactive) ---------- */
+  .meter-card{ margin-top:52px; background:var(--panel); border:2px solid var(--gold); border-radius:var(--radius); padding:32px; }
+  .meter-track{
+    position:relative; height:18px; border-radius:999px; background:rgba(245,239,228,0.08); overflow:hidden; border:1px solid var(--line); margin-top:26px;
+  }
+  .meter-fill{
+    position:absolute; inset:0 auto 0 0; width:0%; border-radius:999px;
+    background:linear-gradient(90deg, var(--gold), var(--red));
+    transition:width .25s ease;
+  }
+  .meter-input{ width:100%; margin-top:18px; accent-color:var(--red); }
+  .meter-label-row{ display:flex; justify-content:space-between; font-family:var(--mono); font-size:11px; color:var(--ink-dim); text-transform:uppercase; margin-top:8px; }
+  .meter-result{
+    margin-top:20px; font-family:var(--display); text-transform:uppercase; font-size:1.3rem; color:var(--gold-bright);
+    min-height:1.5em;
+  }
+
+  /* ---------- tokenomics ---------- */
+  .tok-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:52px; }
+  @media (max-width:900px){ .tok-grid{ grid-template-columns:repeat(2,1fr); } }
+  .tok-card{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:24px 20px; transition:transform .2s ease, border-color .2s ease; }
+  .tok-card:hover{ transform:translateY(-6px); border-color:var(--red); }
+  .tok-card .tok-val{ font-family:var(--display); font-size:1.5rem; color:var(--red); }
+  .tok-card .tok-lab{ margin-top:8px; font-size:12.5px; color:var(--ink-dim); }
+
+  /* ---------- how to buy ---------- */
+  .steps{ margin-top:52px; display:grid; gap:18px; }
+  .step{ display:grid; grid-template-columns:50px 1fr; gap:20px; align-items:start; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:22px 24px; }
+  .step .step-num{ font-family:var(--display); font-size:1.1rem; color:#fff; background:var(--red); width:42px; height:42px; border-radius:8px; display:flex; align-items:center; justify-content:center; }
+  .step h3{ font-family:var(--display); font-size:1rem; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.2px; }
+  .step p{ color:var(--ink-dim); font-size:0.94rem; }
+
+  /* ---------- roadmap ---------- */
+  .road-line{ position:relative; margin-top:60px; padding-left:26px; border-left:2px dashed var(--gold); }
+  .road-item{ position:relative; padding-bottom:46px; }
+  .road-item:last-child{ padding-bottom:0; }
+  .road-item::before{ content:''; position:absolute; left:-33px; top:2px; width:14px; height:14px; border-radius:50%; background:var(--bg); border:2px solid var(--red); }
+  .road-phase{ font-family:var(--mono); font-size:11px; font-weight:700; color:var(--red); letter-spacing:1px; text-transform:uppercase; }
+  .road-item h3{ font-family:var(--display); font-size:1.2rem; margin:6px 0 8px; text-transform:uppercase; }
+  .road-item p{ color:var(--ink-dim); max-width:560px; }
+
+  /* ---------- gallery ---------- */
+  .gallery{ margin-top:52px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  @media (max-width:860px){ .gallery{ grid-template-columns:repeat(2,1fr); } }
+  .gallery-tile{ position:relative; aspect-ratio:1/1; border-radius:12px; overflow:hidden; border:1px solid var(--line); }
+  .gallery-tile img{ width:100%; height:100%; object-fit:cover; transition:transform .4s ease, filter .4s ease; }
+  .gallery-tile:hover img{ transform:scale(1.08) rotate(-1.5deg); }
+  .gallery-tile .tile-tag{ position:absolute; bottom:8px; left:8px; font-family:var(--mono); font-size:10px; font-weight:700; background:rgba(7,5,4,0.7); border:1px solid var(--gold); color:var(--gold-bright); padding:4px 8px; border-radius:5px; }
+  .gallery-tile.tall{ grid-row:span 2; }
+
+  /* ---------- faq ---------- */
+  .faq-item{ border-bottom:1px solid var(--line); }
+  .faq-q{ width:100%; text-align:left; background:none; border:none; color:var(--ink); font-family:var(--display); font-size:0.95rem; padding:22px 0; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:20px; text-transform:uppercase; letter-spacing:0.2px; }
+  .faq-q .plus{ font-family:var(--mono); color:var(--red); font-size:1.3rem; transition:transform .25s ease; flex:none; }
+  .faq-item.open .faq-q .plus{ transform:rotate(45deg); }
+  .faq-a{ max-height:0; overflow:hidden; transition:max-height .35s ease; color:var(--ink-dim); font-size:0.94rem; }
+  .faq-a p{ padding-bottom:20px; max-width:640px; }
+
+  .disclaimer{ margin-top:52px; font-family:var(--mono); font-size:11.5px; color:var(--ink-dim); background:rgba(224,34,43,0.06); border:1px solid rgba(224,34,43,0.25); border-radius:12px; padding:16px 18px; }
+  .disclaimer strong{ color:var(--red); }
+
+  footer{ position:relative; z-index:2; border-top:1px solid var(--line); padding:50px 24px 30px; background:var(--bg-deep); }
+  .footer-inner{ max-width:1180px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; gap:24px; }
+  .footer-brand{ font-family:var(--display); font-size:1.1rem; text-transform:uppercase; }
+  .footer-brand span{ color:var(--red); }
+  .footer-links{ display:flex; gap:22px; font-family:var(--mono); font-size:11.5px; font-weight:600; text-transform:uppercase; }
+  .footer-links a{ text-decoration:none; color:var(--ink-dim); transition:color .2s; }
+  .footer-links a:hover{ color:var(--red); }
+  .footer-bottom{ max-width:1180px; margin:30px auto 0; font-size:10.5px; color:var(--ink-dim); font-family:var(--mono); }
+
+  .toast{ position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--red); color:#fff; font-family:var(--mono); font-size:13px; font-weight:700; text-transform:uppercase; padding:10px 18px; border-radius:6px; opacity:0; pointer-events:none; z-index:100; transition:opacity .25s ease, transform .25s ease; }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="hazard"></div>
+
+<header class="site-nav">
+  <div class="brand">
+    <img src="logo.png" alt="$DEG logo">
+    $DEG <span class="tick">ON SOLANA</span>
+  </div>
+  <nav class="links">
+    <a href="#about">About</a>
+    <a href="#meter">Degen Meter</a>
+    <a href="#tokenomics">Tokenomics</a>
+    <a href="#buy">How to Buy</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="nav-cta" href="#buy">Buy $DEG</a>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="eyebrow"><span class="dot"></span> LIVE ON SOLANA · PUMP.FUN · $DEG</div>
+    <h1 class="hero-title">Don't be<br>a <span class="hi">quitter.</span></h1>
+    <div class="hero-tagline">"DON'T BE A PUSSY, BUY $DEG"</div>
+    <p class="hero-sub">Every chart has two kinds of people: the ones who fall asleep at their desk waiting for a bounce, and the ones who send it. $DEG is for the second kind.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="https://pump.fun/coin/BAnWw8fpqNEkRp3oPwjwSVqAzVTN1fwNFzua5xQdpump" target="_blank" rel="noopener">▲ Buy on pump.fun</a>
+      <a class="btn-ghost" href="#meter">Take the degen test ↓</a>
+    </div>
+    <div class="ca-row">
+      CA: <span class="ca-val" id="ca-text">BAnWw8fpqNEkRp3oPwjwSVqAzVTN1fwNFzua5xQdpump</span>
+      <button class="copy-btn" onclick="copyCA()">COPY</button>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track" id="marquee-track"></div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="section-tag reveal">01 · THE THESIS</div>
+  <h2 class="section-title reveal">This dog fell asleep waiting for permission. Don't be this dog.</h2>
+  <div class="about-grid">
+    <div class="about-media reveal">
+      <img src="about.jpg" alt="$DEG mascot">
+    </div>
+    <div class="about-copy reveal">
+      <p><strong>$DEG</strong> is a meme coin for people who send it instead of overthinking it. No committee, no vote, no fifteen tabs of research before an ape — just a fair-launched Solana token and a community that buys the dip out loud.</p>
+      <p>Launched directly on pump.fun. No presale, no team allocation waiting to unlock on your head — same bonding curve for every single buyer.</p>
+      <p>This is a meme coin. It has no product, no revenue, and no promises. What it has is a community that refuses to be the sleepy dog in the office chair.</p>
+      <div class="stat-row">
+        <div class="stat"><div class="num">100%</div><div class="lab">Fair Launch</div></div>
+        <div class="stat"><div class="num">0 / 0</div><div class="lab">Buy / Sell Tax</div></div>
+        <div class="stat"><div class="num">SOL</div><div class="lab">Chain</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DEGEN METER (interactive) ================= -->
+<section id="meter">
+  <div class="section-tag reveal">02 · THE DEGEN METER</div>
+  <h2 class="section-title reveal">Drag the slider. Find out what you actually are.</h2>
+  <p class="section-desc reveal">Be honest. The meter doesn't judge — it just tells you the truth.</p>
+  <div class="meter-card reveal">
+    <input type="range" min="0" max="100" value="0" class="meter-input" id="degen-slider">
+    <div class="meter-track"><div class="meter-fill" id="degen-fill"></div></div>
+    <div class="meter-label-row"><span>Sleepy office dog</span><span>Full degen</span></div>
+    <div class="meter-result" id="degen-result">move the slider to find out</div>
+  </div>
+</section>
+
+<!-- ================= TOKENOMICS ================= -->
+<section id="tokenomics">
+  <div class="section-tag reveal">03 · TOKENOMICS</div>
+  <h2 class="section-title reveal">Simple by design. Nothing to hide.</h2>
+  <p class="section-desc reveal">No team wallet, no hidden mint, no vesting cliff. Same launch curve for everyone, verifiable on-chain.</p>
+  <div class="tok-grid">
+    <div class="tok-card reveal"><div class="tok-val">1B</div><div class="tok-lab">Total Supply</div></div>
+    <div class="tok-card reveal"><div class="tok-val">0%</div><div class="tok-lab">Team Allocation</div></div>
+    <div class="tok-card reveal"><div class="tok-val">0/0</div><div class="tok-lab">Buy/Sell Tax</div></div>
+    <div class="tok-card reveal"><div class="tok-val">Locked</div><div class="tok-lab">LP via pump.fun bonding curve</div></div>
+  </div>
+</section>
+
+<!-- ================= HOW TO BUY ================= -->
+<section id="buy">
+  <div class="section-tag reveal">04 · HOW TO BUY</div>
+  <h2 class="section-title reveal">Four steps. No excuses left.</h2>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <div><h3>Get a Solana wallet</h3><p>Install Phantom, Solflare, or Backpack. Save your seed phrase offline — never share it with anyone or any site.</p></div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">2</div>
+      <div><h3>Fund it with SOL</h3><p>Buy SOL on an exchange and withdraw it to your wallet, or transfer in from an existing wallet.</p></div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">3</div>
+      <div><h3>Go to pump.fun</h3><p>Paste the contract address below into pump.fun or a Solana DEX aggregator, and verify it matches exactly before swapping.</p></div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">4</div>
+      <div><h3>Swap SOL for $DEG</h3><p>Confirm the transaction in your wallet. Always double-check the contract address — copies and fake tokens exist.</p></div>
+    </div>
+  </div>
+  <div class="ca-row reveal" style="margin-top:26px;">
+    CA: <span class="ca-val">BAnWw8fpqNEkRp3oPwjwSVqAzVTN1fwNFzua5xQdpump</span>
+    <button class="copy-btn" onclick="copyCA()">COPY</button>
+  </div>
+</section>
+
+<!-- ================= ROADMAP ================= -->
+<section id="roadmap">
+  <div class="section-tag reveal">05 · ROADMAP</div>
+  <h2 class="section-title reveal">Not promises. Just phases of sending it.</h2>
+  <div class="road-line">
+    <div class="road-item reveal">
+      <div class="road-phase">PHASE 1</div>
+      <h3>Wake The Dog Up</h3>
+      <p>Fair launch on pump.fun. First holders show up, first memes get made.</p>
+    </div>
+    <div class="road-item reveal">
+      <div class="road-phase">PHASE 2</div>
+      <h3>The Chat Gets Loud</h3>
+      <p>Community grows, gallery fills up, degen meter scores get posted like trophies.</p>
+    </div>
+    <div class="road-item reveal">
+      <div class="road-phase">PHASE 3</div>
+      <h3>Wider Listings</h3>
+      <p>Push for listing on trackers and aggregators as volume and holder count justify it. No guarantees, no timeline.</p>
+    </div>
+    <div class="road-item reveal">
+      <div class="road-phase">PHASE 4</div>
+      <h3>Full Send</h3>
+      <p>Whatever comes next gets decided by whoever's still holding. That's the whole roadmap. That's degen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery">
+  <div class="section-tag reveal">06 · MEME GALLERY</div>
+  <h2 class="section-title reveal">Made by degens. Posted at 3am.</h2>
+  <div class="gallery">
+    <div class="gallery-tile tall reveal"><img src="cover.jpg" alt="$DEG meme 1"><span class="tile-tag">#001</span></div>
+    <div class="gallery-tile reveal"><img src="about.jpg" alt="$DEG meme 2"><span class="tile-tag">#002</span></div>
+    <div class="gallery-tile reveal"><img src="logo.png" alt="$DEG meme 3"><span class="tile-tag">#003</span></div>
+    <div class="gallery-tile reveal"><img src="cover.jpg" alt="$DEG meme 4"><span class="tile-tag">#004</span></div>
+    <div class="gallery-tile reveal"><img src="about.jpg" alt="$DEG meme 5"><span class="tile-tag">#005</span></div>
+    <div class="gallery-tile reveal"><img src="logo.png" alt="$DEG meme 6"><span class="tile-tag">#006</span></div>
+    <div class="gallery-tile reveal"><img src="cover.jpg" alt="$DEG meme 7"><span class="tile-tag">#007</span></div>
+  </div>
+  <p class="section-desc reveal" style="margin-top:20px;">Placeholder tiles above reuse your three uploaded images — drop real meme content into the repo and swap the <code>src</code> values to fill this out.</p>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="section-tag reveal">07 · FAQ</div>
+  <h2 class="section-title reveal">Before you ape, read this.</h2>
+  <div style="margin-top:40px;">
+    <div class="faq-item reveal">
+      <button class="faq-q">What is $DEG?<span class="plus">+</span></button>
+      <div class="faq-a"><p>A community meme coin launched on pump.fun (Solana), themed around degen trading culture. It has no utility beyond being a coin people hold and meme about.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">Is this financial advice?<span class="plus">+</span></button>
+      <div class="faq-a"><p>No. Nothing on this site is financial, investment, or legal advice — despite the tagline. Meme coins are highly volatile and speculative; only ever risk what you can afford to lose completely, and do your own research before buying anything.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">How do I verify the real contract address?<span class="plus">+</span></button>
+      <div class="faq-a"><p>Always copy the CA directly from this page or the official pump.fun listing, and compare it character-by-character before swapping. Never trust a contract address pasted in a DM or comment.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">Is there a team allocation or presale?<span class="plus">+</span></button>
+      <div class="faq-a"><p>No. $DEG launched as a fair-launch token directly on pump.fun's bonding curve, with the same entry available to every buyer from day one.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">Where can I follow updates?<span class="plus">+</span></button>
+      <div class="faq-a"><p>Links to official socials go in the footer below — update them with your real X/Telegram/Discord URLs before publishing this site.</p></div>
+    </div>
+  </div>
+  <div class="disclaimer reveal">
+    <strong>Risk notice:</strong> $DEG is a meme coin with no intrinsic value or expectation of financial return. Crypto assets are highly volatile; prices can go to zero. This website is for entertainment and community purposes only and does not constitute financial advice. Always verify the contract address independently before transacting.
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">$<span>DEG</span></div>
+    <div class="footer-links">
+      <a href="https://x.com/DEG_ON_SOLANA" target="_blank" rel="noopener">Twitter / X</a>
+      <a href="#" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://pump.fun/coin/BAnWw8fpqNEkRp3oPwjwSVqAzVTN1fwNFzua5xQdpump" target="_blank" rel="noopener">pump.fun</a>
+      <a href="https://solscan.io/token/BAnWw8fpqNEkRp3oPwjwSVqAzVTN1fwNFzua5xQdpump" target="_blank" rel="noopener">Solscan</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 $DEG. Not affiliated with any exchange. Not financial advice. DYOR.</div>
+</footer>
+
+<div class="toast" id="toast">Contract address copied</div>
+
+<script>
+  // ---- copy CA ----
+  function copyCA(){
+    const text = document.getElementById('ca-text').textContent.trim();
+    navigator.clipboard.writeText(text).then(()=>{
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(()=>t.classList.remove('show'), 1800);
+    });
+  }
+
+  // ---- marquee content ----
+  const items = [
+    "$DEG", "DON'T BE A PUSSY", "CA: BAnWw8fpqNEkRp3oPwjwSVqAzVTN1fwNFzua5xQdpump",
+    "FAIR LAUNCH", "0/0 TAX", "SEND IT", "SOLANA", "PUMP.FUN"
+  ];
+  const track = document.getElementById('marquee-track');
+  const mHtml = items.map(i => `<span>${i}<em>//</em></span>`).join('');
+  track.innerHTML = mHtml + mHtml;
+
+  // ---- scroll reveal ----
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold:0.15 });
+  revealEls.forEach(el=>io.observe(el));
+
+  // ---- faq accordion ----
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', ()=>{
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o=>{
+        o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // ---- degen meter ----
+  const slider = document.getElementById('degen-slider');
+  const fill = document.getElementById('degen-fill');
+  const result = document.getElementById('degen-result');
+  const tiers = [
+    { max: 15, text: "sleepy office dog. stack of unread reports. still on the couch." },
+    { max: 35, text: "watches the chart. does not touch the chart. classic tourist." },
+    { max: 55, text: "mid-tier. buys the dip sometimes, screenshots the rest of the time." },
+    { max: 75, text: "certified sender. checks the chart before checking messages." },
+    { max: 90, text: "degen. no stop loss, no regrets, no sleep." },
+    { max: 100, text: "full send. this is your final form. buy $DEG and never look back." }
+  ];
+  function updateMeter(){
+    const v = parseInt(slider.value, 10);
+    fill.style.width = v + '%';
+    const tier = tiers.find(t => v <= t.max);
+    result.textContent = tier ? tier.text : '';
+  }
+  slider.addEventListener('input', updateMeter);
+  updateMeter();
+</script>
+
+</body>
+</html>
